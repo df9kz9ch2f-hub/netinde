@@ -37,17 +37,17 @@ def freq(n, shift=0):
 
 def build_score():
     seq = []
-    for cyc in range(3):
-        shift = 12 if cyc == 2 else 0
+    for cyc in range(4):
+        shift = 12 if cyc >= 2 else 0
         for n, d in A_THEME + E_THEME:
-            seq.append((n, d, shift))
-    seq.append(("A4", 4, 0))          # final
-    total = sum(d for _, d, _ in seq)
+            seq.append((n, d, shift, cyc == 3))
+    seq.append(("A4", 4, 0, False))   # final
+    total = sum(d for _, d, _, _ in seq)
     # accélération : la croche passe de 0.34 s à 0.135 s
-    e0, e1 = 0.34, 0.135
+    e0, e1 = 0.36, 0.15
     events, t, acc = [], 0.9, 0
-    for n, d, sh in seq:
-        f = [freq(n, sh)]
+    for n, d, sh, dbl in seq:
+        f = [freq(n, sh)] + ([freq(n, sh-12)] if dbl else [])
         if n == "A4" and d == 4 and acc + d == total:
             f = [freq("A2"), freq("E3"), freq("A3"), freq("C4"), freq("E4"), freq("A4")]
         events.append({"t": t, "freqs": f, "beats": d})
@@ -199,7 +199,7 @@ def solve(seed):
                 n = vout - vin
                 if np.linalg.norm(n) < 1e-6: continue
                 n = n/np.linalg.norm(n)
-                if n[1] < 0.3/relax: continue
+                if n[1] < 0.42/relax: continue
                 if np.dot(vin, n) > -0.5: continue
                 a, b, c = plate_seg(p, n)
                 score = -dy*0.35 + rng.random()*1.2 - abs(q[0])*0.25
@@ -258,6 +258,7 @@ def solve(seed):
     return (W, segs, events), None
 
 # ---------------------------------------------------------------- échantillonnage
+_ARC = {}
 def ball_at(segs, t):
     for sg in segs:
         if sg[0] == "fly" and sg[1] <= t <= sg[2] + 1e-9:
@@ -265,7 +266,9 @@ def ball_at(segs, t):
         if sg[0] == "tube" and sg[1] <= t <= sg[2]:
             _, t0, t1, P, va, vb = sg
             T = t1 - t0; u = (t - t0)/T
-            s_tab, pts, L = arc_table(P, 400)
+            key = id(P)
+            if key not in _ARC: _ARC[key] = arc_table(P, 400)
+            s_tab, pts, L = _ARC[key]
             Lt = L[-1]
             h = (2*u**3-3*u**2+1)*0 + (u**3-2*u**2+u)*va*T + (-2*u**3+3*u**2)*Lt + (u**3-u**2)*vb*T
             h = min(max(h, 0), Lt)
@@ -338,7 +341,7 @@ def synth(events, xs, t_end):
     L = np.zeros(n); Rr = np.zeros(n)
     for ev, x in zip(events, xs):
         i0 = int(ev["t"]*SR)
-        final = len(ev["freqs"]) > 1
+        final = len(ev["freqs"]) > 2
         for f in ev["freqs"]:
             s = piano(f, 3.5 if final else 2.0, 0.55 if final else 0.8)
             pan = float(np.clip(x/XMAX, -1, 1))*0.45
