@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://df9kz9ch2f-hub.github.io/netinde/sitemap.xml
