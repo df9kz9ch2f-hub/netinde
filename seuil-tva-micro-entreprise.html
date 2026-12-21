@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seuil de TVA micro-entreprise 2026</title>
+<meta name="claude:search" content="Outil gratuit pour savoir si un micro-entrepreneur doit facturer la TVA en 2026. On saisit son chiffre d'affaires de l'année en cours et des deux années précédentes, et la page indique si la franchise en base de TVA s'applique, et combien il reste avant le seuil. Jauge de progression sur un panneau vert menthe.">
+<meta name="description" content="Dois-je facturer la TVA en micro-entreprise ? Vérifiez en 30 secondes si vous restez en franchise de TVA en 2026 : seuils de 37 500 € et 85 000 €, seuils majorés de 41 250 € et 93 500 €.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Net<span>Indé</span></a>
+  <nav><a href="simulateur-cotisations-micro-entreprise.html">Cotisations</a><a href="calcul-tjm-freelance.html">Tarif journalier</a><a href="seuil-tva-micro-entreprise.html" aria-current="page">Seuil de TVA</a></nav>
+</div></header>
+
+<main>
+<section class="tool">
+  <div class="inputs">
+    <h1>Dois-je facturer la TVA ?</h1>
+    <p class="lead">Vérifiez si vous restez en franchise de TVA en 2026.</p>
+
+    <label>Type d'activité</label>
+    <div class="seg" id="type">
+      <button type="button" data-v="services" aria-pressed="true">Services</button>
+      <button type="button" data-v="vente" aria-pressed="false">Vente ou hébergement</button>
+    </div>
+
+    <label for="n0">Chiffre d'affaires 2026 encaissé à ce jour</label>
+    <input type="number" id="n0" min="0" step="500" value="36000" inputmode="decimal">
+
+    <label for="n1">Chiffre d'affaires 2025 <span class="hint">Mettez 0 si vous avez créé votre activité en 2026.</span></label>
+    <input type="number" id="n1" min="0" step="500" value="31000" inputmode="decimal">
+
+    <label for="n2">Chiffre d'affaires 2024 <span class="hint">Utile seulement si 2025 était entre les deux seuils.</span></label>
+    <input type="number" id="n2" min="0" step="500" value="22000" inputmode="decimal">
+  </div>
+
+  <div class="result" aria-live="polite">
+    <div class="big-label">Votre situation en 2026</div>
+    <div class="big" id="verdict" style="font-size:clamp(34px,5vw,56px)">–</div>
+    <p class="sub" id="sub"></p>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <ul class="lines" id="lines" style="margin-top:18px"></ul>
+    <div id="alerts"></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap"><article>
+  <h2>Les seuils de TVA en 2026</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Activité</th><th>Seuil de base</th><th>Seuil majoré</th></tr></thead>
+    <tbody>
+      <tr><td>Prestations de services et professions libérales</td><td>37 500 €</td><td>41 250 €</td></tr>
+      <tr><td>Vente de marchandises, restauration, hébergement</td><td>85 000 €</td><td>93 500 €</td></tr>
+    </tbody>
+  </table></div>
+  <p>Le seuil unique de 25 000 € prévu par la loi de finances 2025 a été abandonné : les seuils restent ceux du tableau ci-dessus.</p>
+  <p class="src">Source : article 293 B du Code général des impôts, <a href="https://entreprendre.service-public.fr/vosdroits/F21746">service-public.fr</a>. Mis à jour le <span class="maj"></span>.</p>
+
+  <h2>Les règles en clair</h2>
+  <ul>
+    <li><strong>En dessous du seuil de base</strong> l'année précédente : vous êtes en franchise toute l'année, sauf si vous dépassez le seuil majoré en cours d'année.</li>
+    <li><strong>Entre les deux seuils</strong> : vous gardez la franchise, mais une seule année. Si l'année suivante vous êtes encore au-dessus du seuil de base, elle s'arrête.</li>
+    <li><strong>Au-dessus du seuil majoré</strong> en cours d'année : vous devez facturer la TVA dès le jour du dépassement, y compris sur la facture qui vous fait dépasser.</li>
+  </ul>
+  <p>Passer à la TVA ne vous fait pas quitter la micro-entreprise : vos cotisations restent calculées de la même façon, sur votre chiffre d'affaires hors taxe.</p>
+
+  <h2>Questions fréquentes</h2>
+  <details><summary>Que dois-je faire si je dépasse le seuil ?</summary><p>Ajouter 20 % de TVA (ou le taux de votre activité) à vos factures, retirer la mention « TVA non applicable, art. 293 B du CGI », demander un numéro de TVA intracommunautaire à votre service des impôts et déclarer la TVA chaque mois ou chaque année.</p></details>
+  <details><summary>J'ai une activité mixte (vente et services), comment faire ?</summary><p>Il faut respecter deux conditions : le total ne doit pas dépasser le seuil de la vente, et la partie services ne doit pas dépasser le seuil des services. Cet outil ne gère pas encore ce cas.</p></details>
+  <details><summary>Je viens de créer mon activité, les seuils sont-ils proratisés ?</summary><p>Non, pour la franchise de TVA, les seuils s'appliquent tels quels la première année.</p></details>
+</article></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>NetIndé : outils gratuits pour indépendants. Barèmes mis à jour le <span class="maj"></span>.</span>
+  <a href="mentions-legales.html">Mentions légales</a>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  let type = 'services';
+  document.querySelectorAll('.maj').forEach(e => e.textContent = MICRO.updated);
+
+  const calc = () => {
+    const { base, majore } = MICRO.tva[type];
+    const n0 = num('n0'), n1 = num('n1'), n2 = num('n2');
+    const eligible = n1 <= base || (n1 <= majore && n2 <= base);
+    const nextYear = n0 <= base || (n0 <= majore && n1 <= base);
+    let verdict, sub, al = [];
+
+    if (!eligible) {
+      verdict = 'TVA à facturer';
+      sub = `Votre chiffre d'affaires 2025 (${eur(n1)}) vous fait perdre la franchise depuis le 1er janvier 2026.`;
+    } else if (n0 > majore) {
+      verdict = 'TVA à facturer';
+      sub = `Vous avez dépassé ${eur(majore)} cette année : la TVA s'applique depuis le jour du dépassement.`;
+    } else if (!nextYear) {
+      verdict = 'Pas de TVA, pour l’instant';
+      sub = `Franchise maintenue en 2026 si vous restez sous ${eur(majore)}. Mais vous facturerez la TVA à partir du 1er janvier 2027.`;
+    } else {
+      verdict = 'Pas de TVA';
+      sub = `Vous êtes en franchise de TVA. Il vous reste ${eur(majore - n0)} avant le seuil qui la déclenche.`;
+    }
+    if (eligible && n0 <= majore) {
+      al.push([n0 > base ? 'bad' : 'ok', n0 > base
+        ? `Vous êtes au-dessus du seuil de base (${eur(base)}). Attention à la prochaine facture : au-delà de ${eur(majore)}, la TVA s'applique immédiatement.`
+        : `Pensez à la mention « TVA non applicable, art. 293 B du CGI » sur vos factures.`]);
+    }
+
+    $('verdict').textContent = verdict;
+    $('sub').textContent = sub;
+    const max = majore * 1.15;
+    const w = v => Math.min(v / max * 100, 100);
+    $('bar').innerHTML = `<i style="width:${w(n0)}%;background:${n0 > majore ? '#e8251a' : '#0b0b0b'}"></i>`;
+    $('legend').innerHTML = `<span style="--c:#0b0b0b">2026 : ${eur(n0)}</span><span style="--c:transparent">Base ${eur(base)} · majoré ${eur(majore)}</span>`;
+    $('lines').innerHTML = [
+      ['Seuil de base', eur(base)],
+      ['Seuil majoré', eur(majore)],
+      ['Franchise en 2026', eligible && n0 <= majore ? 'Oui' : 'Non'],
+      ['Franchise en 2027 (si ce chiffre ne bouge plus)', nextYear ? 'Oui' : 'Non']
+    ].map(([l, v]) => `<li><span>${l}</span><b>${v}</b></li>`).join('');
+    $('alerts').innerHTML = al.map(([c, m]) => `<div class="alert ${c}">${m}</div>`).join('');
+  };
+
+  document.querySelectorAll('#type button').forEach(b => b.addEventListener('click', () => {
+    type = b.dataset.v;
+    document.querySelectorAll('#type button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    calc();
+  }));
+  ['n0', 'n1', 'n2'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

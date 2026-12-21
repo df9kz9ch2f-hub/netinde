@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetIndé outils micro-entrepreneur</title>
+<meta name="claude:search" content="Site d'outils gratuits pour micro-entrepreneurs et freelances français : simulateur de cotisations URSSAF 2026, calcul du tarif journalier (TJM) et vérification du seuil de TVA. Page d'accueil noir et blanc avec un grand panneau vert menthe qui montre un exemple de calcul, puis des cartes vers chaque outil.">
+<meta name="description" content="Outils gratuits pour micro-entrepreneurs et freelances : simulateur de cotisations URSSAF 2026, calcul de TJM, seuil de TVA. Barèmes officiels à jour, sans inscription.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Net<span>Indé</span></a>
+  <nav><a href="simulateur-cotisations-micro-entreprise.html">Cotisations</a><a href="calcul-tjm-freelance.html">Tarif journalier</a><a href="seuil-tva-micro-entreprise.html">Seuil de TVA</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="l">
+    <h1>Les calculs de micro-entrepreneur, faits en 30 secondes</h1>
+    <p class="lead">Cotisations, tarif journalier, TVA : des outils gratuits, sans inscription, avec les barèmes officiels de 2026.</p>
+    <div><a class="btn" href="simulateur-cotisations-micro-entreprise.html">Calculer mes cotisations</a></div>
+  </div>
+  <div class="r">
+    <div class="big-label">Exemple : freelance en libéral, 3 000 € encaissés ce mois-ci</div>
+    <div class="big" id="ex">–</div>
+    <p class="sub">de revenu net avant impôt</p>
+    <ul class="lines" id="exl"></ul>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-top:0">Nos outils</h2>
+  <div class="cards">
+    <a href="simulateur-cotisations-micro-entreprise.html"><h3>Simulateur de cotisations</h3><p>Charges URSSAF, ACRE, versement libératoire et revenu net, selon votre activité.</p></a>
+    <a href="calcul-tjm-freelance.html"><h3>Calcul du TJM</h3><p>Le tarif journalier et horaire minimum pour gagner le revenu que vous visez.</p></a>
+    <a href="seuil-tva-micro-entreprise.html"><h3>Seuil de TVA</h3><p>Savoir si vous devez facturer la TVA cette année et l'année prochaine.</p></a>
+  </div>
+  <p class="src" style="margin-top:28px">Barèmes 2026 mis à jour le <span class="maj"></span>, d'après l'URSSAF et service-public.fr. Ces outils donnent une estimation et ne remplacent pas un expert-comptable.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>NetIndé : outils gratuits pour indépendants.</span>
+  <a href="mentions-legales.html">Mentions légales</a>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+  const a = MICRO.activities.bnc, ca = 3000;
+  const social = ca * a.social / 100, cfp = ca * a.cfp / 100;
+  document.getElementById('ex').textContent = eur(ca - social - cfp);
+  document.getElementById('exl').innerHTML = [
+    ["Chiffre d'affaires", eur(ca)],
+    [`Cotisations sociales (${String(a.social).replace('.', ',')} %)`, eur(-social)],
+    ['Formation (CFP)', eur(-cfp)]
+  ].map(([l, v]) => `<li><span>${l}</span><b>${v}</b></li>`).join('');
+  document.querySelectorAll('.maj').forEach(e => e.textContent = MICRO.updated);
+}
+</script>
+</body>
+</html>

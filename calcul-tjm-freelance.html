@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcul TJM freelance 2026</title>
+<meta name="claude:search" content="Calculateur gratuit de tarif journalier (TJM) et de taux horaire pour freelance en micro-entreprise. On indique le revenu net voulu, les congés et les frais, et la page donne le prix minimum à facturer par jour et par heure. Mise en page noir et blanc avec un grand panneau vert menthe pour le résultat.">
+<meta name="description" content="Quel tarif journalier facturer en freelance ? Calculez votre TJM et votre taux horaire à partir du revenu net que vous voulez, en tenant compte des cotisations 2026, des congés et des jours non facturés.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Net<span>Indé</span></a>
+  <nav><a href="simulateur-cotisations-micro-entreprise.html">Cotisations</a><a href="calcul-tjm-freelance.html" aria-current="page">Tarif journalier</a><a href="seuil-tva-micro-entreprise.html">Seuil de TVA</a></nav>
+</div></header>
+
+<main>
+<section class="tool">
+  <div class="inputs">
+    <h1>Calcul du TJM freelance</h1>
+    <p class="lead">Le tarif minimum à facturer pour gagner ce que vous voulez.</p>
+
+    <label for="net">Revenu net voulu par mois <span class="hint">Ce que vous voulez vous verser, avant impôt sur le revenu.</span></label>
+    <input type="number" id="net" min="0" step="100" value="2500" inputmode="decimal">
+
+    <label for="act">Activité</label>
+    <select id="act"></select>
+
+    <div class="row2">
+      <div><label for="jours">Jours travaillés par semaine</label><input type="number" id="jours" min="1" max="7" step="0.5" value="5" inputmode="decimal"></div>
+      <div><label for="conges">Semaines de congés par an</label><input type="number" id="conges" min="0" max="20" step="1" value="5" inputmode="decimal"></div>
+    </div>
+
+    <label for="nonfact">Temps non facturé (%) <span class="hint">Prospection, devis, compta, formation… 20 à 30 % est courant.</span></label>
+    <input type="number" id="nonfact" min="0" max="80" step="5" value="25" inputmode="decimal">
+
+    <label for="frais">Frais professionnels par an <span class="hint">Ordinateur, logiciels, assurance, coworking…</span></label>
+    <input type="number" id="frais" min="0" step="100" value="2000" inputmode="decimal">
+
+    <label for="heures">Heures par jour</label>
+    <input type="number" id="heures" min="1" max="12" step="0.5" value="7" inputmode="decimal">
+  </div>
+
+  <div class="result" aria-live="polite">
+    <div class="big-label">Tarif journalier minimum</div>
+    <div class="big" id="tjm">–</div>
+    <p class="sub" id="sub"></p>
+    <ul class="lines" id="lines"></ul>
+    <div id="alerts"></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap"><article>
+  <h2>Pourquoi votre TJM doit être bien plus élevé qu'un salaire divisé par 20</h2>
+  <p>Un salarié est payé pendant ses congés, ses jours fériés et ses réunions internes. Un freelance, non. Sur 52 semaines, une fois retirés les congés, les jours fériés et le temps passé à trouver des clients, il reste souvent moins de 160 jours vraiment facturés dans l'année. Ces jours doivent payer toute l'année.</p>
+  <p>Il faut aussi ajouter les cotisations sociales, qui en micro-entreprise vont de 12,3 % à 25,6 % du chiffre d'affaires selon l'activité, et vos frais, qui ne sont pas déductibles dans ce régime.</p>
+
+  <h2>La formule utilisée</h2>
+  <p><strong>Chiffre d'affaires nécessaire</strong> = (revenu net × 12 + frais annuels) ÷ (1 − taux de cotisations − CFP)</p>
+  <p><strong>Jours facturables</strong> = (52 − semaines de congés) × jours par semaine − 11 jours fériés, puis on retire le temps non facturé.</p>
+  <p><strong>TJM</strong> = chiffre d'affaires nécessaire ÷ jours facturables</p>
+  <p class="src">Cotisations 2026, mises à jour le <span class="maj"></span>. Source : <a href="https://www.autoentrepreneur.urssaf.fr/">URSSAF autoentrepreneur</a>.</p>
+
+  <h2>Questions fréquentes</h2>
+  <details><summary>Ce TJM est-il un prix de vente conseillé ?</summary><p>C'est un plancher : en dessous, vous ne gagnerez pas le revenu visé. Votre vrai prix dépend aussi de votre marché et de votre expérience. Regardez ce que facturent les freelances de votre domaine.</p></details>
+  <details><summary>Faut-il ajouter la TVA ?</summary><p>Tant que vous êtes en franchise de TVA, non : vous facturez hors taxe avec la mention « TVA non applicable, art. 293 B du CGI ». Au-delà du seuil, vous ajoutez 20 % de TVA à ce tarif. <a href="seuil-tva-micro-entreprise.html">Vérifier mon seuil de TVA</a></p></details>
+  <details><summary>Et si je dépasse le plafond de la micro-entreprise ?</summary><p>Le calculateur vous prévient si le chiffre d'affaires nécessaire dépasse le plafond de 2026. Dans ce cas, une société ou le régime réel peut devenir plus intéressant.</p></details>
+</article></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>NetIndé : outils gratuits pour indépendants. Barèmes mis à jour le <span class="maj"></span>.</span>
+  <a href="mentions-legales.html">Mentions légales</a>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const FERIES = 11;
+  activityOptions($('act'));
+  $('act').value = 'bnc';
+  document.querySelectorAll('.maj').forEach(e => e.textContent = MICRO.updated);
+
+  const calc = () => {
+    const a = MICRO.activities[$('act').value];
+    const net = num('net'), frais = num('frais'), h = Math.max(num('heures'), 1);
+    const taux = (a.social + a.cfp) / 100;
+    const ca = (net * 12 + frais) / (1 - taux);
+    const ouvres = Math.max((52 - num('conges')) * num('jours') - FERIES, 0);
+    const jours = Math.max(ouvres * (1 - Math.min(num('nonfact'), 95) / 100), 1);
+    const tjm = ca / jours;
+
+    $('tjm').textContent = eur(Math.ceil(tjm));
+    $('sub').textContent = `Soit ${eur(Math.ceil(tjm / h))} de l'heure, sur environ ${Math.round(jours)} jours facturés dans l'année.`;
+    $('lines').innerHTML = [
+      ['Revenu net sur un an', eur(net * 12)],
+      ['Frais professionnels', eur(frais)],
+      [`Cotisations et CFP (${((a.social + a.cfp)).toFixed(1).replace('.', ',')} %)`, eur(ca * taux)],
+      ["Chiffre d'affaires à facturer", eur(ca)],
+      ['Jours ouvrés dans l’année', Math.round(ouvres)],
+      ['Jours réellement facturés', Math.round(jours)]
+    ].map(([l, v]) => `<li><span>${l}</span><b>${v}</b></li>`).join('');
+
+    const t = MICRO.tva[a.tva], al = [];
+    if (ca > a.plafond) al.push(['bad', `Il faudrait facturer ${eur(ca)} par an, au-dessus du plafond micro de ${eur(a.plafond)}.`]);
+    else if (ca > t.base) al.push(['bad', `Avec ${eur(ca)} par an, vous dépasserez le seuil de TVA de ${eur(t.base)} : prévoyez 20 % de TVA en plus pour vos clients.`]);
+    $('alerts').innerHTML = al.map(([c, m]) => `<div class="alert ${c}">${m}</div>`).join('');
+  };
+  ['net', 'act', 'jours', 'conges', 'nonfact', 'frais', 'heures'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

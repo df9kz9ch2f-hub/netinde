@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur cotisations micro-entreprise 2026</title>
+<meta name="claude:search" content="Simulateur gratuit de cotisations URSSAF pour micro-entrepreneur en 2026. On saisit son chiffre d'affaires et son activité, et la page calcule les charges sociales, le versement libératoire, l'ACRE et le revenu net. Mise en page noir et blanc avec un grand panneau vert menthe pour le résultat, comme un calculateur de salaire net.">
+<meta name="description" content="Calculez gratuitement vos cotisations URSSAF de micro-entrepreneur en 2026 : charges sociales, CFP, versement libératoire, ACRE et revenu net, selon votre activité.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Net<span>Indé</span></a>
+  <nav><a href="simulateur-cotisations-micro-entreprise.html" aria-current="page">Cotisations</a><a href="calcul-tjm-freelance.html">Tarif journalier</a><a href="seuil-tva-micro-entreprise.html">Seuil de TVA</a></nav>
+</div></header>
+
+<main>
+<section class="tool">
+  <div class="inputs">
+    <h1>Simulateur de cotisations micro-entreprise 2026</h1>
+    <p class="lead">Combien l'URSSAF vous prend, et combien il vous reste.</p>
+
+    <label>Période</label>
+    <div class="seg" id="periode">
+      <button type="button" data-v="mois" aria-pressed="true">Par mois</button>
+      <button type="button" data-v="an" aria-pressed="false">Par an</button>
+    </div>
+
+    <label for="ca">Chiffre d'affaires encaissé <span class="hint">Ce que vos clients vous ont payé, hors frais.</span></label>
+    <input type="number" id="ca" min="0" step="100" value="3000" inputmode="decimal">
+
+    <label for="act">Activité</label>
+    <select id="act"></select>
+
+    <label for="acre">ACRE <span class="hint">Aide aux créateurs : réduit vos cotisations sociales pendant environ un an.</span></label>
+    <select id="acre">
+      <option value="0">Je n'ai pas l'ACRE</option>
+      <option value="50">Oui, entreprise créée avant le 1er juillet 2026 (−50 %)</option>
+      <option value="25">Oui, entreprise créée depuis le 1er juillet 2026 (−25 %)</option>
+    </select>
+
+    <label class="check"><input type="checkbox" id="vl"> J'ai opté pour le versement libératoire de l'impôt</label>
+
+    <label for="frais">Frais professionnels <span class="hint">Matériel, logiciels, déplacements… Ils ne sont pas déductibles en micro, mais réduisent ce qui vous reste.</span></label>
+    <input type="number" id="frais" min="0" step="10" value="0" inputmode="decimal">
+  </div>
+
+  <div class="result" aria-live="polite">
+    <div class="big-label" id="netLabel">Revenu net par mois</div>
+    <div class="big" id="net">–</div>
+    <p class="sub" id="netSub"></p>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <ul class="lines" id="lines" style="margin-top:18px"></ul>
+    <div id="alerts"></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap"><article>
+  <h2>Comment sont calculées vos cotisations</h2>
+  <p>En micro-entreprise, c'est simple : vous payez un pourcentage fixe de votre chiffre d'affaires encaissé. Si vous ne gagnez rien, vous ne payez rien. Ce pourcentage dépend uniquement de votre activité.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Activité</th><th>Cotisations sociales</th><th>Formation (CFP)</th><th>Versement libératoire</th></tr></thead>
+    <tbody id="taux"></tbody>
+  </table></div>
+  <p class="src">Taux 2026 en France métropolitaine, mis à jour le <span class="maj"></span>. Source : <a href="https://www.autoentrepreneur.urssaf.fr/">URSSAF autoentrepreneur</a>. Le taux des professions libérales non réglementées est passé de 24,6 % à 25,6 % au 1er janvier 2026.</p>
+
+  <h2>L'ACRE change le 1er juillet 2026</h2>
+  <p>Pour les micro-entreprises créées à partir du 1er juillet 2026, l'ACRE ne réduit plus vos cotisations sociales que de 25 %, contre 50 % avant (décret du 6 février 2026). La demande doit être faite dans les 60 jours suivant le début d'activité. La réduction dure jusqu'à la fin du 3e trimestre civil qui suit votre création. Elle ne s'applique ni à la CFP ni au versement libératoire.</p>
+
+  <h2>Versement libératoire : faut-il le prendre ?</h2>
+  <p>Avec le versement libératoire, vous payez votre impôt sur le revenu en même temps que vos cotisations, avec un petit pourcentage de votre chiffre d'affaires. C'est en général intéressant si votre foyer est peu ou pas imposable au barème classique, et seulement si votre revenu fiscal de référence ne dépasse pas un certain plafond. Sans lui, le simulateur affiche un revenu net <em>avant</em> impôt.</p>
+
+  <h2>Questions fréquentes</h2>
+  <details><summary>Les cotisations se calculent-elles sur le bénéfice ?</summary><p>Non. En micro-entreprise, elles se calculent sur le chiffre d'affaires encaissé, sans déduire vos frais. C'est pourquoi le régime devient moins intéressant quand vos frais sont élevés.</p></details>
+  <details><summary>Quand faut-il déclarer et payer ?</summary><p>Chaque mois ou chaque trimestre selon l'option choisie, sur le site de l'URSSAF. Si le chiffre d'affaires est nul, il faut quand même déclarer 0 €.</p></details>
+  <details><summary>Que se passe-t-il si je dépasse le plafond de chiffre d'affaires ?</summary><p>En 2026, les plafonds sont de 203 100 € pour la vente et de 83 600 € pour les services. Si vous les dépassez deux années de suite, vous quittez le régime micro au 1er janvier suivant.</p></details>
+  <details><summary>Ce simulateur remplace-t-il un expert-comptable ?</summary><p>Non. Il donne une estimation fiable pour la plupart des cas, mais ne gère pas les activités mixtes ni les départements d'outre-mer. En cas de doute, l'URSSAF fait foi.</p></details>
+</article></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>NetIndé : outils gratuits pour indépendants. Barèmes mis à jour le <span class="maj"></span>.</span>
+  <a href="mentions-legales.html">Mentions légales</a>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  let periode = 'mois';
+  activityOptions($('act'));
+  $('act').value = 'bnc';
+  document.querySelectorAll('.maj').forEach(e => e.textContent = MICRO.updated);
+  $('taux').innerHTML = Object.values(MICRO.activities).map(a =>
+    `<tr><td>${a.label}</td><td>${String(a.social).replace('.', ',')} %</td><td>${String(a.cfp).replace('.', ',')} %</td><td>+${String(a.vl).replace('.', ',')} %</td></tr>`).join('');
+
+  const calc = () => {
+    const a = MICRO.activities[$('act').value];
+    const ca = num('ca'), frais = num('frais');
+    const acre = +$('acre').value, vl = $('vl').checked;
+    const social = ca * a.social / 100 * (1 - acre / 100);
+    const cfp = ca * a.cfp / 100;
+    const impot = vl ? ca * a.vl / 100 : 0;
+    const net = ca - social - cfp - impot - frais;
+    const p = periode === 'mois' ? 'par mois' : 'par an';
+    const taux = ca ? (social + cfp + impot) / ca * 100 : 0;
+
+    $('netLabel').textContent = `Revenu net ${vl ? 'après impôt' : 'avant impôt'} ${p}`;
+    $('net').textContent = eur(net);
+    $('netSub').textContent = `Vous gardez ${ca ? Math.round(net / ca * 100) : 0} % de votre chiffre d'affaires. Prélèvements : ${taux.toFixed(1).replace('.', ',')}\u00a0%.`;
+
+    const parts = [
+      ['Cotisations sociales', social, '#0b0b0b'],
+      ['Formation (CFP)', cfp, '#6b6b6b'],
+      ['Impôt libératoire', impot, '#e8251a'],
+      ['Frais', frais, '#9aa3ad'],
+      ['Net', Math.max(net, 0), 'transparent']
+    ].filter(x => x[1] > 0);
+    const tot = Math.max(ca, frais, 1);
+    $('bar').innerHTML = parts.map(([, v, c]) => `<i style="width:${v / tot * 100}%;background:${c}"></i>`).join('');
+    $('legend').innerHTML = parts.filter(x => x[0] !== 'Net').map(([l, , c]) => `<span style="--c:${c}">${l}</span>`).join('');
+
+    $('lines').innerHTML = [
+      ["Chiffre d'affaires", ca],
+      [`Cotisations sociales (${String(a.social).replace('.', ',')} %${acre ? `, ACRE −${acre} %` : ''})`, -social],
+      ['Contribution formation (CFP)', -cfp],
+      ...(vl ? [['Versement libératoire', -impot]] : []),
+      ...(frais ? [['Frais professionnels', -frais]] : []),
+      [`Revenu net ${p}`, net]
+    ].map(([l, v]) => `<li><span>${l}</span><b>${eur(v)}</b></li>`).join('');
+
+    const caAn = periode === 'mois' ? ca * 12 : ca;
+    const t = MICRO.tva[a.tva], al = [];
+    if (caAn > a.plafond) al.push(['bad', `Sur un an, ${eur(caAn)} dépasse le plafond micro de ${eur(a.plafond)}. Deux années de suite au-dessus, et vous sortez du régime.`]);
+    if (caAn > t.majore) al.push(['bad', `Sur un an, vous dépassez le seuil de TVA de ${eur(t.majore)} : vous devrez facturer la TVA. <a href="seuil-tva-micro-entreprise.html">Vérifier ma situation</a>`]);
+    else if (caAn > t.base) al.push(['bad', `Sur un an, vous dépassez le seuil de TVA de ${eur(t.base)}. <a href="seuil-tva-micro-entreprise.html">Vérifier ma situation</a>`]);
+    if (!vl) al.push(['ok', "Ce montant est avant impôt sur le revenu. Pour le calculer, il faut tenir compte de tout votre foyer fiscal."]);
+    $('alerts').innerHTML = al.map(([c, m]) => `<div class="alert ${c}">${m}</div>`).join('');
+  };
+
+  document.querySelectorAll('#periode button').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.v === periode) return;
+    const f = b.dataset.v === 'an' ? 12 : 1 / 12;
+    $('ca').value = Math.round(num('ca') * f);
+    $('frais').value = Math.round(num('frais') * f);
+    periode = b.dataset.v;
+    document.querySelectorAll('#periode button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    calc();
+  }));
+  ['ca', 'act', 'acre', 'vl', 'frais'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
